@@ -2,6 +2,30 @@ import "./works.scss";
 
 const projects = [
   {
+    id: "1",
+    title: "Infrastructure & Data Engineer — Columbia CTV",
+    desc: "Migrating legacy data from SharePoint and unstructured lists into normalized relational schemas in Dataverse.",
+    points: [
+      "Designing schemas covering users, projects, collaborators, and document records across thousands of legacy entries.",
+      "Building cleaning, validation, and transformation pipelines that enforce referential integrity end-to-end.",
+      "Developing the frontend interface for structured data access and supporting network infrastructure and IT operations."
+    ],
+    tech: "Dataverse, SQL, ETL Pipelines, Data Modeling, Relational Schemas",
+    img: "./assets/ctv.png",
+    rep: null,
+    repoText: "Internal Project"
+  },
+  {
+    id: "sawtell-lab",
+    title: "Undergraduate Research — Sawtell Lab",
+    desc: "Computational neuroscience research at Columbia’s Zuckerman Institute.",
+    points: [
+      "Analyzed the time intervals between electrical pulses in Python and compared observed signaling patterns with prior research.",
+      "Training behavioral classification models with PoseR using multi-fish tracking data."
+    ],
+    tech: "Python, PoseR"
+  },
+  {
     id: "2",
     title: "Citi Bike Balancr — Real-Time Mobility Forecasting",
     desc: "In-progress forecasting and decision-support system for Citi Bike rebalancing across New York City.",
@@ -30,20 +54,6 @@ const projects = [
     imgClass: "zoom-image",
     rep: null,
     repoText: "Private"
-  },
-  {
-    id: "1",
-    title: "Infrastructure & Data Engineer — Columbia CTV",
-    desc: "Migrating legacy data from SharePoint and unstructured lists into normalized relational schemas in Dataverse.",
-    points: [
-      "Designing schemas covering users, projects, collaborators, and document records across thousands of legacy entries.",
-      "Building cleaning, validation, and transformation pipelines that enforce referential integrity end-to-end.",
-      "Developing the frontend interface for structured data access and supporting network infrastructure and IT operations."
-    ],
-    tech: "Dataverse, SQL, ETL Pipelines, Data Modeling, Relational Schemas",
-    img: "./assets/ctv.png",
-    rep: null,
-    repoText: "Internal Project"
   },
   {
     id: "4",
@@ -76,14 +86,16 @@ const projects = [
 function ProjectCard({ project, featured }) {
   return (
     <article className={`project-card ${featured ? "featured" : ""}`}>
-      <div className={`item-image-container ${project.imgClass || ""}`}>
-        <div
-          className="item-image"
-          style={{ backgroundImage: `url(${project.img})` }}
-          aria-label={project.title}
-          role="img"
-        ></div>
-      </div>
+      {project.img && (
+        <div className={`item-image-container ${project.imgClass || ""}`}>
+          <div
+            className="item-image"
+            style={{ backgroundImage: `url(${project.img})` }}
+            aria-label={project.title}
+            role="img"
+          ></div>
+        </div>
+      )}
 
       <div className="item-content">
         <h3>{project.title}</h3>
@@ -97,15 +109,17 @@ function ProjectCard({ project, featured }) {
           <strong>Tech:</strong> {project.tech}
         </span>
 
-        <div className="repo-link-container">
-          {project.rep ? (
-            <a href={project.rep} target="_blank" rel="noopener noreferrer">
-              View Repository
-            </a>
-          ) : (
-            <span className="repo-private">{project.repoText}</span>
-          )}
-        </div>
+        {(project.rep || project.repoText) && (
+          <div className="repo-link-container">
+            {project.rep ? (
+              <a href={project.rep} target="_blank" rel="noopener noreferrer">
+                View Repository
+              </a>
+            ) : (
+              <span className="repo-private">{project.repoText}</span>
+            )}
+          </div>
+        )}
       </div>
     </article>
   );
