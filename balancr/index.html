@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forecasting empty Citi Bike stations</title>
+<meta name="description" content="I recorded 72 Citi Bike stations every minute for 71 days to test whether a model can choose better than a simple rule.">
+<meta property="og:title" content="Forecasting empty Citi Bike stations">
+<meta property="og:description" content="I recorded 72 Citi Bike stations every minute for 71 days to test whether a model can choose better than a simple rule.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Overpass+Mono:wght@600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section class="scrolly" id="problem">
+ <div class="steps">
+  <div class="step first" data-map="counts">
+   <h1>Forecasting empty Citi Bike stations</h1>
+   <p class="lead">Citi Bike stations in Upper Manhattan run out of bikes all day, and a truck can only be in one place at a time. I recorded 72 stations every minute for 71 days to test whether a model can choose the next stop better than a simple rule.</p>
+   <p class="lead">The model does somewhat better. This page covers how I tested it and where the difference comes from.</p>
+   <p class="by">Joshua Manzorolhagh</p>
+  </div>
+  <div class="step" data-map="counts"><p>It’s 11:30 am on Wednesday, December 16. Each circle is a station, and the number is how many bikes are parked there. Dark circles have none.</p></div>
+  <div class="step" data-map="choose"><p>Seventeen stations are empty. You have one truck, and it can bring bikes to one of them.</p><p><b>Click the station you’d choose</b>, or keep scrolling to skip this.</p><p class="picked" id="picked" aria-live="polite"></p></div>
+  <div class="step" data-map="outcome"><p>This is what happened over the next two hours. The bigger the circle, the more riders would have found no bike there.</p><p id="yours"></p><p class="small">Nobody records the people who walk away, so this is an estimate: the minutes a station was empty, times how many riders it usually gets.</p></div>
+  <div class="step" data-map="pair"><p>The best choice was 100th Street and Manhattan Avenue. It was empty for 106 of the next 120 minutes, and about ten riders would have been out of luck.</p><p>Cathedral Parkway and Broadway looked just as urgent. It was empty too, and slightly busier. But riders brought bikes back, and it was empty for only 31 minutes.</p></div>
+  <div class="step last" data-map="pairnow"><p>At 11:30, both stations had zero bikes. The rest of this page tests whether the data available at that moment can tell them apart.</p></div>
+ </div>
+ <div class="graphic"><canvas id="map1" role="img" aria-label="Map of Citi Bike stations in Upper Manhattan with the number of bikes at each one."></canvas></div>
+</section>
+
+<section class="wide" id="query">
+ <div class="text"><h2>SQL baseline</h2>
+ <p>If a short SQL query picks stations just as well, there’s no reason to maintain a model.</p>
+ <p>Here’s the test. Every 15 minutes from 6 am to 10 pm, on 20 days in December, each method picks one station. Its score is how many riders would have found no bike there over the next two hours. That makes 1,280 choices. A station needs room for at least three bikes to be picked, and driving time comes later.</p>
+ <p>Change the pink fields to write your own.</p></div>
+ <div class="builder">
+<pre><em>SELECT</em> station <em>FROM</em> live_status
+<em>WHERE</em> bikes &lt;= <select id="q1" aria-label="Most bikes left"><option>0<option>1<option>2<option>3<option>5</select>
+<em>AND</em> usual_returns_per_hour &lt;= <select id="q2" aria-label="Most bikes usually returned per hour"><option value="99">any<option>6<option>4<option>2<option>1</select>
+<em>ORDER BY</em> <select id="q3" aria-label="Choose by"><option value="rate">usual_riders DESC<option value="net">usual_riders - usual_returns DESC<option value="tak">pickups_last_hour DESC<option value="since">minutes_since_return DESC<option value="b">bikes ASC, usual_riders DESC</select>
+<em>LIMIT</em> 1</pre>
+  <div><h3>Riders who’d find no bike at the chosen station</h3><p class="small">Average per choice. Higher means the truck went where it was needed more.</p><div class="bars" id="bars"></div><p id="say" aria-live="polite"></p></div>
+ </div>
+ <div class="text"><p>The <b>simple rule</b> is the baseline I settled on. It looks up how long stations with the same number of bikes usually stay empty at that hour, and multiplies that by how many riders the station usually gets.</p>
+ <p>I ran all 125 versions of this query. The best one averages <span id="best"></span>, about the same as the simple rule. None of them reaches the model. A query that finds no station scores zero for that choice.</p></div>
+ <figure><h3>The same score by time of day</h3><canvas id="hours" role="img" aria-label="Average score by hour of day for your query, the simple rule, the model and a perfect forecast."></canvas>
+ <figcaption>The model’s lead over the rule is largest around 8 am and 3 pm. A <b>perfect forecast</b> knows exactly how long each station will stay empty, so it’s the most any method could score.</figcaption></figure>
+</section>
+
+<section class="scrolly right" id="why">
+ <div class="steps">
+  <div class="step first" data-f="1"><h2>Comparing the forecasts</h2><p>Back to 11:30 am. These are the six busiest stations that were empty. Each bar shows how much of the next two hours the station spent empty.</p><p>Five were empty for most of it. Cathedral Parkway was empty for 31 minutes.</p></div>
+  <div class="step" data-f="2"><p>The simple rule sees the same thing everywhere: zero bikes at 11:30 am. So it expects the same 67 minutes for every station.</p></div>
+  <div class="step" data-f="3"><p>With nothing else to go on, it picks the busiest one. That’s Cathedral Parkway, the only station on the list that was about to refill.</p></div>
+  <div class="step" data-f="4"><p>My model gives each station its own forecast. It expects Cathedral Parkway to recover the soonest.</p><p>The forecasts aren’t very precise. For empty stations they’re off by 29 minutes on average, compared with 33 for the rule.</p></div>
+  <div class="step last" data-f="5"><p>For choosing a stop, the order matters more than the exact minutes. The model picks 100th Street, which was the best choice on the map.</p><p>Across all 20 days, I compared pairs of stations that were empty at the same moment and turned out at least 15 minutes apart. The model correctly said which would stay empty longer <b>about two thirds of the time</b>. The rule can’t tell them apart, so it gets half.</p></div>
+ </div>
+ <div class="graphic"><div id="forecast" role="img" aria-label="Six empty stations at 11:30 am, showing how long each stayed empty and what the rule and the model expected."></div></div>
+</section>
+
+<section class="wide" id="inputs">
+ <div class="text"><h2>Model inputs</h2>
+ <p>The model is a set of boosted decision trees with about 40 inputs. Live signals, like how many bikes moved in the past hour, hardly help it.</p>
+ <p>What matters most is what usually happens at each station at that hour and day of the week, which I took from Citi Bike’s trip records for April. At 11 am on a Wednesday, Cathedral Parkway usually gets more bikes back than it loses. 100th Street loses more than it gets back.</p><p>To check, I swapped just those numbers between the two stations. The forecasts traded places: Cathedral Parkway went from 55 to 68 empty minutes, and 100th Street from 71 to 57.</p></div>
+ <div class="two">
+  <figure><h3>Usual rides per hour, Wednesdays at 11 am</h3><div id="flow"></div></figure>
+  <figure><h3>How much the model relies on each kind of input</h3><div id="lean"></div><figcaption>Skill lost when that input is scrambled, for empty stations. The inputs overlap, so the numbers don’t add up to 100%.</figcaption></figure>
+ </div>
+ <div class="text"><p>Giving the query the same information isn’t enough. The builder above has it as <code>usual_returns</code>, and no version closes the gap. The model seems to gain from combining it with the hour, the station and what’s going on nearby.</p>
+ <p>April isn’t December, so I also tried adding trips from September to November. The forecasts got slightly more accurate, but the choices didn’t get better: 5.9 riders on average, compared with 6.0. I kept the April version.</p></div>
+</section>
+
+<section class="wide" id="pipeline">
+ <div class="text"><h2>Data pipeline</h2><p>Citi Bike publishes what each station looks like right now, but no history. So I had to record it myself.</p></div>
+ <ol class="pipe">
+  <li><h3>Collect</h3><p>A small cloud server saves the public feed every minute to SQLite and backs it up daily. From October 19 to December 28 it made 101,030 polls. One failed, and there was never a gap longer than 63 seconds.</p></li>
+  <li><h3>Check</h3><p>That came to 7.2 million station readings. I don’t use readings from stations that are offline or that show more bikes than they can hold. Three stations were enlarged partway through, so capacities are dated.</p></li>
+  <li><h3>Label</h3><p>For each station and moment, count how many of the next 120 minutes it was empty. If the readings have a gap of more than 150 seconds, there’s no label.</p></li>
+  <li><h3>Train on the past only</h3><p>The model was trained three times. Each version is tested on the days that come right after its training data. Any label that runs into the test period is dropped.</p></li>
+  <li><h3>Replay</h3><p>Each method picks stations on the same real days. I also wrote a replay engine in C++. On a test log of 161,120 events, it ends in exactly the same state as the Python version.</p></li>
+ </ol>
+ <figure><h3>What each version of the model was trained and tested on</h3><div id="folds"></div></figure>
+</section>
+
+<section class="wide" id="holds">
+ <div class="text"><h2>Results</h2><p>I picked the 11:30 am example because it shows the difference clearly. This chart covers all 20 days. The model’s picks scored higher than the rule’s on 14 of them. On average they were worth 12% more, with a likely range of 6% to 18%. That closes about a fifth of the gap between the rule and a perfect forecast.</p>
+ <p>The two picked the same station 59% of the time. In the other 522 choices, the model’s pick was worth <b>36% more</b> than the rule’s, with a likely range of 21% to 51%.</p></div>
+ <figure><h3>Model’s average score minus the rule’s, by day</h3><canvas id="daily" role="img" aria-label="Difference in average score between the model and the simple rule on each of 20 December days."></canvas></figure>
+ <div class="text"><h2 class="sub">Truck simulation</h2><p>So far, a truck could appear anywhere instantly. Real trucks have to drive, unload and pick up more bikes. I simulated that on the same 20 days, adding trucks to what really happened. Without them, about 466 riders a day were turned away.</p></div>
+ <figure><h3>Riders helped per day</h3><ul class="legend"><li><i class="k rule"></i>Simple rule</li><li><i class="k model"></i>My model</li><li><i class="k perfect"></i>Perfect forecast</li></ul><div id="fleet"></div></figure>
+ <div class="text"><p>With one truck, the model and the rule were too close to call. With two or more, the model helped 3% to 4% more riders. A truck spends 40% to 50% of its stops picking up bikes, and it often can’t reach the best station in time, so a better choice counts for less.</p>
+ <p>Adding trucks mattered more. Going from one truck to two helped 41 more riders a day. Going from my model to a perfect forecast would help one truck reach 18 more.</p>
+ <p>I also tried having trucks plan three stops ahead. That didn’t work. They helped slightly fewer riders than trucks choosing one stop at a time, even with a perfect forecast. I suspect the way I scored routes, but I haven’t confirmed it.</p></div>
+</section>
+
+<section id="explore">
+ <div class="text"><h2>Explore the data</h2><p>Pick a day, drag along the timeline, and click a station to compare your choice.</p>
+ <p class="jump">Try <button data-j="2026-12-16,390">the 11:30 am example</button> <button data-j="2026-12-16,615">a bad miss by the model</button> <button data-j="2026-12-10,720">5 pm on December 10</button></p></div>
+ <div class="board">
+  <canvas id="map2" aria-label="Map of stations at the chosen time. Click one to choose it."></canvas>
+  <div class="panel"><div class="when"><select id="day" aria-label="Day"></select><b id="time"></b></div>
+   <div class="line"><h3>Riders who’d find no bike, by time of day</h3><canvas id="line" tabindex="0" role="slider" aria-label="Time of day" aria-valuemin="0" aria-valuemax="63"></canvas></div>
+   <table><thead><tr><th>Choice</th><th>Minutes empty<br>(of next 120)</th><th>Riders who’d<br>find no bike</th></tr></thead><tbody id="rows"></tbody></table>
+   <p class="small" id="hint"></p></div>
+ </div>
+</section>
+
+<section class="wide" id="limits">
+ <div class="text"> <p>All the test days are in December, so other seasons could look different. I’ve also looked at these weeks several times while working on the project. A fair final check needs data collected after December 28.</p>
+ <p>Riders turned away are estimated from how often people use each station when it has bikes. Riders who find an empty station don’t walk to the next one here, and Citi Bike’s own trucks don’t react to mine. In the truck simulation, speed (12 km/h) and stop times (about ten minutes) are my assumptions.</p>
+ <p>The map leaves out stations with no usable data, usually two to four of the 72. Around 8 am on December 21, most of them are missing.</p>
+ <p class="foot">Station data: Citi Bike GBFS feed and trip records. Map: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. This is an independent project and isn’t affiliated with Citi Bike or Lyft. <a href="https://jmanzorolhagh.github.io">More of my work</a></p></div>
+</section>
+
+<script src="data.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
