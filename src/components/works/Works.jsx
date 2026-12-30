@@ -28,17 +28,18 @@ const projects = [
   {
     id: "2",
     title: "Citi Bike Balancr — Real-Time Mobility Forecasting",
-    desc: "In-progress forecasting and decision-support system for Citi Bike rebalancing across New York City.",
+    desc: "In-progress forecasting and decision-support system for Citi Bike rebalancing at 72 stations in Upper Manhattan.",
     points: [
       "Building a data pipeline that combines live Citi Bike station-status feeds with historical trip data to model short-term station depletion and overflow risk.",
       "Developing probabilistic demand forecasts and split-conformal uncertainty intervals to identify high-risk stations and prioritize rebalancing under operational constraints.",
-      "Architecting a Python modeling workflow with a performance-oriented C++ inference layer; evaluating temporal and weather features through backtesting and ablation studies."
+      "Architecting a Python modeling workflow with a C++ engine that replays station events; evaluating temporal, nearby-station and trip-history features through backtesting and ablation studies."
     ],
     tech: "Python, C++, pandas, scikit-learn, GBFS, Conformal Prediction",
     img: "./assets/citibike.png",
     imgClass: "light-bg",
     rep: null,
-    repoText: "In Progress"
+    link: "/balancr/",
+    linkText: "View Interactive Results"
   },
   {
     id: "3",
@@ -109,9 +110,11 @@ function ProjectCard({ project, featured }) {
           <strong>Tech:</strong> {project.tech}
         </span>
 
-        {(project.rep || project.repoText) && (
+        {(project.rep || project.link || project.repoText) && (
           <div className="repo-link-container">
-            {project.rep ? (
+            {project.link ? (
+              <a href={project.link}>{project.linkText}</a>
+            ) : project.rep ? (
               <a href={project.rep} target="_blank" rel="noopener noreferrer">
                 View Repository
               </a>
