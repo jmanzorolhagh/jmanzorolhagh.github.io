@@ -165,10 +165,6 @@
       background-size: cover;
     }
 
-    &.research-frame .item-image {
-      background-position: center top;
-      background-size: 145% auto;
-    }
   }
 
   .project-card:hover .item-image {
@@ -179,6 +175,14 @@
     display: flex;
     padding: 30px;
     flex-direction: column;
+
+    .project-status {
+      margin-bottom: 10px;
+      color: #4f6177;
+      font-family: $font-mono;
+      font-size: 12px;
+      font-weight: 600;
+    }
 
     .card-title {
       margin: 0 0 14px;

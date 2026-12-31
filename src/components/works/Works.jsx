@@ -24,9 +24,9 @@ const experience = [
       "Training behavioral classification models with PoseR using multi-fish tracking data."
     ],
     tech: "Python, PoseR",
-    img: "./assets/sawtell-fish-tracking.webp",
-    imgClass: "white-bg research-frame",
-    imgAlt: "Overhead view of four fish in a research tank with color-coded tracking outlines."
+    img: "./assets/fish-tracking-illustration.webp",
+    imgClass: "white-bg",
+    imgAlt: "Illustration of four fictional fish with color-coded tracking outlines, centroid markers, and short motion trails."
   },
   {
     id: "3",
@@ -62,9 +62,10 @@ const projects = [
   {
     id: "broker-execution-quality",
     title: "Broker Execution Quality Study",
-    desc: "What does a commission-free trade cost? I compared 21 retail brokers using public SEC Rule 605 reports. In October 2026, matching orders by stock, lot type, and size narrowed Robinhood’s cost gap with Schwab from 10.7¢ to 2.0¢ per $1,000 traded. Its gap with Fidelity narrowed from 15.8¢ to 7.7¢.",
+    status: "In progress",
+    desc: "Fidelity and Rockefeller had the lowest estimated execution costs among 21 brokers for market orders under $50,000 from August to October 2026. Robinhood ranked 16th by point estimate, with a possible rank of 15th or 16th. In October, matching orders by stock, lot type, and size narrowed Robinhood’s cost gap with Schwab from 10.7¢ to 2.0¢ per $1,000 traded and its gap with Fidelity from 15.8¢ to 7.7¢.",
     points: [
-      "Built a Python and DuckDB pipeline that validates monthly reports and records when each version became available.",
+      "Built a Python and DuckDB pipeline that validates monthly SEC Rule 605 reports and records when each version became available.",
       "Estimated stock-level bootstrap intervals to show how much uncertainty remained after comparing brokers on a common mix of orders."
     ],
     nextSteps: [
@@ -129,6 +130,7 @@ function WorkCard({ project, featured }) {
       )}
 
       <div className="item-content">
+        {project.status && <span className="project-status">{project.status}</span>}
         <h4 className="card-title">{project.title}</h4>
         <p>{project.desc}</p>
         <ul>

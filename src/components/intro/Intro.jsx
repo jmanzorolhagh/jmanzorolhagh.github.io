@@ -9,8 +9,8 @@ export default function Intro() {
         <h3>Mathematics-Statistics @ Columbia | C++/Python &amp; Real-Time Systems</h3>
         <p>
           I am a Columbia University Mathematics-Statistics candidate with a
-          minor in Computer Science and 3+ years of professional experience
-          across embedded systems, backend development, and data infrastructure.
+          minor in Computer Science and experience in embedded systems, backend
+          development, and data infrastructure.
           My core strengths are in C/C++, Python, and statistical computing.
         </p>
         <p>
