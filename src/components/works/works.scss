@@ -311,6 +311,10 @@
         aspect-ratio: auto;
         border-right: 0;
         border-bottom: 1px solid rgba(29, 79, 145, 0.1);
+
+        &.ranking-preview {
+          height: clamp(220px, 67vw, 380px);
+        }
       }
 
       .item-content {

@@ -73,9 +73,11 @@ const projects = [
       "Build a C++ Nasdaq order-book replay to test how quote timing affects simulated execution costs."
     ],
     tech: "Python, SQL, DuckDB, pandas, NumPy",
-    img: "./assets/broker-order-book.webp",
-    imgClass: "white-bg",
-    imgAlt: "Illustrative stock order book showing bid and ask depth around the best prices."
+    img: "./assets/broker-rankings-preview.webp",
+    imgClass: "white-bg ranking-preview",
+    imgAlt: "Selected broker rankings, August–October 2026. Estimated execution costs in cents per $1,000 traded: Fidelity 3.6, Rockefeller 5.0, Vanguard 7.8, Schwab 11.1, Robinhood 18.7, and Oppenheimer 34.3. Dots show estimates and lines show 95% bootstrap intervals.",
+    link: "/assets/broker-rankings.webp",
+    linkText: "View all 21 broker rankings"
   },
   {
     id: "2",
