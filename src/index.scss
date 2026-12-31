@@ -2,7 +2,9 @@
 @import 'variables';
 
 html {
+  --topbar-height: 70px;
   scroll-behavior: smooth;
+  scroll-padding-top: var(--topbar-height);
   background-color: $columbia-white;
 }
 
@@ -11,13 +13,19 @@ body {
   font-family: $font-primary;
   background-color: $columbia-white;
   color: $columbia-text-dark;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
-body.menu-open {
+html.menu-open {
   overflow: hidden;
+}
+
+@media (max-width: 768px) {
+  html {
+    --topbar-height: 62px;
+  }
 }
 
 ::selection {

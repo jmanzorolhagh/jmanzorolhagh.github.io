@@ -2,8 +2,7 @@
 
 .intro {
   position: relative;
-  height: calc(100svh - 70px);
-  min-height: 560px;
+  min-height: calc(100svh - var(--topbar-height));
   padding: clamp(36px, 5vh, 64px) 6vw;
   overflow: hidden;
   background:
@@ -175,7 +174,7 @@
 
 @media (max-width: 960px) {
   .intro {
-    height: auto;
+    min-height: 0;
 
     .intro-grid {
       grid-template-columns: 1fr;
@@ -190,7 +189,6 @@
 
 @media (max-width: 600px) {
   .intro {
-    min-height: auto;
     padding: 64px 20px 72px;
 
     &::before {

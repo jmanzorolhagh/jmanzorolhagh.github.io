@@ -20,13 +20,13 @@ function App() {
     <div className="app">
       <Topbar open = {open} setOpen={setOpen}/>
       <Menu open = {open} setOpen={setOpen}/>
-      <div className="sections">
+      <main className="sections">
         <Intro/>
         <Works/>
         <Exploring/>
         <Skills/>
         <Contact/>
-      </div>
+      </main>
     </div>
   );
 }

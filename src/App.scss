@@ -1,32 +1,12 @@
 @import 'variables';
 
 .app {
-  height: 100svh;
-  overflow: hidden;
   background:
     radial-gradient(circle at 8% 4%, rgba(185, 217, 235, 0.5), transparent 28rem),
     $columbia-white;
 
-  .sections {
-    width: 100%;
-    height: calc(100svh - 70px);
-    position: relative;
-    top: 70px;
-    overflow-x: hidden;
-    overflow-y: auto;
-    overscroll-behavior-y: contain;
-    scroll-behavior: smooth;
-    scroll-snap-type: y mandatory;
-    scrollbar-width: thin;
-    scrollbar-color: rgba(29, 79, 145, 0.3) transparent;
-
-    > * {
-      width: 100%;
-      min-height: calc(100svh - 70px);
-      box-sizing: border-box;
-      scroll-snap-align: start;
-      scroll-snap-stop: always;
-    }
+  .sections > * {
+    box-sizing: border-box;
   }
 }
 
@@ -87,16 +67,5 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-  }
-}
-
-@media (max-width: 768px) {
-  .app .sections {
-    height: calc(100svh - 62px);
-    top: 62px;
-
-    > * {
-      min-height: calc(100svh - 62px);
-    }
   }
 }

@@ -3,8 +3,9 @@ import { useEffect } from "react";
 
 export default function Menu({open, setOpen}) {
   useEffect(() => {
-      document.body.classList.toggle("menu-open", open);
-      return () => document.body.classList.remove("menu-open");
+      const root = document.documentElement;
+      root.classList.toggle("menu-open", open);
+      return () => root.classList.remove("menu-open");
   }, [open]);
 
   return <nav className={open ? "menu active" : "menu"} aria-hidden={!open}>
