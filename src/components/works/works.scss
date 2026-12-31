@@ -112,6 +112,10 @@
       transform: translateY(-4px);
     }
 
+    &:not(.featured) {
+      grid-template-rows: auto 1fr;
+    }
+
     &.featured {
       grid-column: 1 / -1;
       grid-template-columns: minmax(300px, 0.82fr) minmax(0, 1.45fr);
@@ -159,6 +163,11 @@
 
     &.zoom-image .item-image {
       background-size: cover;
+    }
+
+    &.research-frame .item-image {
+      background-position: center top;
+      background-size: 145% auto;
     }
   }
 

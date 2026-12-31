@@ -23,7 +23,10 @@ const experience = [
       "Analyzed the time intervals between electrical pulses in Python and compared observed signaling patterns with prior research.",
       "Training behavioral classification models with PoseR using multi-fish tracking data."
     ],
-    tech: "Python, PoseR"
+    tech: "Python, PoseR",
+    img: "./assets/sawtell-fish-tracking.webp",
+    imgClass: "white-bg research-frame",
+    imgAlt: "Overhead view of four fish in a research tank with color-coded tracking outlines."
   },
   {
     id: "3",
@@ -59,11 +62,10 @@ const projects = [
   {
     id: "broker-execution-quality",
     title: "Broker Execution Quality Study",
-    desc: "What does a commission-free trade cost? I use public SEC Rule 605 reports to compare the prices retail brokers get for similar stock orders.",
+    desc: "What does a commission-free trade cost? I compared 21 retail brokers using public SEC Rule 605 reports. In October 2026, matching orders by stock, lot type, and size narrowed Robinhood’s cost gap with Schwab from 10.7¢ to 2.0¢ per $1,000 traded. Its gap with Fidelity narrowed from 15.8¢ to 7.7¢.",
     points: [
       "Built a Python and DuckDB pipeline that validates monthly reports and records when each version became available.",
-      "Compared execution costs for 21 brokers on a common order mix. Used stock-level bootstrap intervals to show where the rankings were uncertain.",
-      "In the October 2026 comparison, matching by stock, lot type, and order size narrowed Robinhood’s reported cost gaps with Schwab and Fidelity."
+      "Estimated stock-level bootstrap intervals to show how much uncertainty remained after comparing brokers on a common mix of orders."
     ],
     nextSteps: [
       "Compare realized spreads from 50 milliseconds to five minutes after execution.",
@@ -71,21 +73,19 @@ const projects = [
       "Build a C++ Nasdaq order-book replay to test how quote timing affects simulated execution costs."
     ],
     tech: "Python, SQL, DuckDB, pandas, NumPy",
-    img: "./assets/broker-execution-quality.png",
+    img: "./assets/broker-order-book.webp",
     imgClass: "white-bg",
-    imgAlt: "October 2026 execution-cost gaps for Robinhood versus Schwab and Fidelity. Matching order groups reduced the gaps from 10.7 to 2.0 cents and from 15.8 to 7.7 cents per $1,000 traded, respectively.",
-    repoText: "In progress"
+    imgAlt: "Illustrative stock order book showing bid and ask depth around the best prices."
   },
   {
     id: "2",
     title: "Citi Bike Balancr — Real-Time Mobility Forecasting",
-    desc: "In-progress forecasting and decision-support system for Citi Bike rebalancing at 72 stations in Upper Manhattan.",
+    desc: "I built Balancr to forecast empty Citi Bike stations and test where to send rebalancing trucks. Across 72 Upper Manhattan stations and 20 held-out December days, the model’s restocking choices were estimated to help 12% more riders than a rule based on bikes remaining and time of day. In a simulation with travel and handling time, that gain fell to 3–4% with two or more trucks.",
     points: [
-      "Building a data pipeline that combines live Citi Bike station-status feeds with historical trip data to model short-term station depletion and overflow risk.",
-      "Developing probabilistic demand forecasts and split-conformal uncertainty intervals to identify high-risk stations and prioritize rebalancing under operational constraints.",
-      "Architecting a Python modeling workflow with a C++ engine that replays station events; evaluating temporal, nearby-station and trip-history features through backtesting and ablation studies."
+      "Combined minute-by-minute station readings with trip history. On 30-minute empty-station forecasts, the calibrated model lowered Brier error from 0.0594 for persistence to 0.0382.",
+      "Built a C++20 engine to replay station events and validated that it reproduced the Python implementation’s final state on a 161,120-event test."
     ],
-    tech: "Python, C++, pandas, scikit-learn, GBFS, Conformal Prediction",
+    tech: "Python, C++20, SQLite, scikit-learn, GBFS",
     img: "./assets/citibike.png",
     imgClass: "light-bg",
     rep: null,
@@ -103,13 +103,13 @@ const projects = [
     ],
     tech: "ESP32, C, C#/.NET, PowerShell, PN532, UART",
     img: "./assets/esp32-1.png",
-    rep: "https://github.com/jmanzorolhagh"
+    rep: "https://github.com/jmanzorolhagh/nfc_keyvault"
   }
 ];
 
 const workGroups = [
-  { id: "work-experience", title: "Experience", items: experience },
-  { id: "independent-projects", title: "Projects", items: projects }
+  { id: "independent-projects", title: "Projects", items: projects },
+  { id: "work-experience", title: "Experience", items: experience }
 ];
 
 function WorkCard({ project, featured }) {

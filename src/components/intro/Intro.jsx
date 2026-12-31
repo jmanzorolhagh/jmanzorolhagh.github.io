@@ -14,11 +14,10 @@ export default function Intro() {
           My core strengths are in C/C++, Python, and statistical computing.
         </p>
         <p>
-          I build systems with strong consideration of statistical modeling and
-          performance-oriented software. My current project, Citi Bike Balancr,
-          combines live station feeds with historical trip data to forecast
-          short-term depletion and overflow risk and support real-time
-          rebalancing decisions.
+          I build data pipelines and test how models can inform decisions. My
+          recent projects compare retail brokers’ stock execution costs and use
+          live Citi Bike data to forecast empty stations and simulate where to
+          send rebalancing trucks.
         </p>
         <p className="goal">
           I am especially interested in low-latency systems, short-horizon
@@ -27,7 +26,7 @@ export default function Intro() {
         </p>
           <div className="buttons">
             <a href="#works" className="btn btn-primary">View My Work</a>
-            <a href="/assets/joshua-manzorolhagh-resume.docx" download className="btn btn-outline">
+            <a href="/assets/joshua-manzorolhagh-resume.pdf" download className="btn btn-outline">
               Download Resume
             </a>
           </div>
